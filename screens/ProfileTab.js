@@ -3,16 +3,16 @@ import { StatusBar } from "expo-status-bar";
 import { Calendar, Hash, Mail, MapPin, Phone, User } from "lucide-react-native";
 import { useState } from "react";
 import {
-    Alert,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function ProfileTab() {
+export default function ProfileTab({ user, onSignOut }) {
   const insets = useSafeAreaInsets();
 
   const [formData, setFormData] = useState({
@@ -71,8 +71,8 @@ export default function ProfileTab() {
         }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Profile Picture Placeholder */}
-        <View style={{ alignItems: "center", marginBottom: 24 }}>
+        {/* Avatar + status */}
+        <View style={{ alignItems: "center", marginBottom: 12 }}>
           <View
             style={{
               width: 100,
@@ -87,9 +87,21 @@ export default function ProfileTab() {
           >
             <User color="#ffffff" size={48} />
           </View>
+          {user && (
+            <Text
+              style={{
+                marginTop: 8,
+                color: "#9ca3af",
+                fontSize: 14,
+                textAlign: "center",
+              }}
+            >
+              Signed in as Demo User
+            </Text>
+          )}
         </View>
 
-        {/* Form Fields */}
+        {/* Form fields */}
         <View style={{ gap: 16 }}>
           {/* Name */}
           <View>
@@ -311,7 +323,7 @@ export default function ProfileTab() {
           </View>
         </View>
 
-        {/* Save Button */}
+        {/* Save button */}
         <TouchableOpacity
           onPress={handleSave}
           style={{
@@ -322,10 +334,34 @@ export default function ProfileTab() {
             marginTop: 24,
           }}
         >
-          <Text style={{ color: "#ffffff", fontSize: 16, fontWeight: "bold" }}>
+          <Text
+            style={{ color: "#ffffff", fontSize: 16, fontWeight: "bold" }}
+          >
             Save Profile
           </Text>
         </TouchableOpacity>
+
+        {/* Sign Out */}
+        {onSignOut && (
+          <TouchableOpacity
+            onPress={onSignOut}
+            style={{
+              backgroundColor: "#111827",
+              paddingVertical: 14,
+              borderRadius: 12,
+              alignItems: "center",
+              marginTop: 16,
+              borderWidth: 1,
+              borderColor: "#374151",
+            }}
+          >
+            <Text
+              style={{ color: "#f87171", fontSize: 15, fontWeight: "600" }}
+            >
+              Sign Out
+            </Text>
+          </TouchableOpacity>
+        )}
 
         {/* Info Note */}
         <View
